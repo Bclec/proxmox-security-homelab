@@ -33,8 +33,8 @@ The project focuses on network segmentation, firewall configuration, traffic fil
 
 The infrastructure uses two virtual bridges:
 
-- vmbr0: connected to the home network (192.168.0.40 - Proxmox host)
-- vmbr1: dedicated isolated cybersecurity lab network (10.10.10.1/24 - Proxmox host)
+- vmbr0: connected to the home network (Proxmox host: 192.168.0.40)
+- vmbr1: dedicated isolated cybersecurity lab network (Proxmox host: 10.10.10.1/24)
 
 Lab network configuration
 | Component | IP Address |
@@ -51,8 +51,8 @@ The lab uses a dedicated subnet (10.10.10.0/24) and accesses the Internet throug
 Custom iptables chains are used to control network traffic: 
 
 IPv4 chains:
-- LAB-INPUT: Protects the Proxmox host from incoming lab traffic
-- LAB-FORWARD: Controls traffic forwarded between the lab and external networks.
+- LAB-INPUT: Protects the Proxmox host from incoming traffic arriving through the lab bridge
+- LAB-FORWARD: Controls traffic forwarded between the lab and external networks
 - LAB-NAT: Provides source NAT for outbound lab traffic
 
 IPv6 chains:
@@ -69,7 +69,7 @@ The firewall is configured to:
 
 ## 5. Security Testing
 
-The following tests have been performed from Kali Linux
+The following tests have been performed from Kali Linux:
 
 | Test | Result |
 | --- | --- |
@@ -87,7 +87,8 @@ The initial lab configuration successfully provides:
 - Internet access from the isolated lab
 - IPv4 filtering between the lab and home network
 - NAT through the Proxmox host
-- IPv6 forwarding restrictions
+- IPv6 forwarding restrictions were configured on the Proxmox host
+- Kali Linux had no IPv6 defaulkt route, so external IPv6 connectivity could not be tested. IPv6 forwarding
 - Persistent firewall rules after reboot
 
 ## 7. Future Improvements
