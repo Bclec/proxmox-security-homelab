@@ -11,7 +11,7 @@ Table of contents
 ## 7. Persistence
 ## 8. Validation and Testing
 ## 9. Limitation and Future Improvements
-## 10. Conclusione
+## 10. Conclusion
 
 ## 1. Overview
 
@@ -58,13 +58,13 @@ The script creates five custom chains:
 
 ## 4. IPv4 Traffic Filtering
 
-The firewall implements the following rules:
+The firewall implements several filtering rules to isolate the lab network from the home LAN.
 
 - Blocks traffic arriving at the Proxmox host through vmbr1
 - Rejects forwarded packets entering from the lab with a source address outside 10.10.10.0/24
 - Blocks forwarded traffic from the lab to private, loopback, link-local, carrier-grade NAT and multicast destination ranges
-- Allows established and related return traffic from the home LAN interface to the lab
-- Allows new, established and related outbound connections from the lab to the home LAN interface
+- Allows established and related return traffic from vmbr0 to vmbr1
+- Allows new, established and related outbound connections from the lab network to vmbr0
 - Drops other forwarded traffic involving vmbr1
 
 These rules prevent the lab from initiating connections to the home LAN through the Proxmox host.
