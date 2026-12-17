@@ -112,7 +112,8 @@ proxmox-security-homelab/
 │   └── lab-firewall.service
 ├── docs/
 │   ├── Firewall-Implementation.md
-│   └── NetworkArchitecture.svg
+│   ├── NetworkArchitecture.svg
+│   └── Testing-and-Validation.md
 ├── scripts/
 │   └── lab-firewall.sh
 ├── LICENSE
@@ -125,5 +126,6 @@ proxmox-security-homelab/
 - `configs/lab-firewall.service`: systemd service responsible for applying firewall rules at boot.
 - `docs/Firewall-Implementation.md`: Detailed firewall implementation and validation documentation.
 - `docs/NetworkArchitecture.svg`: Network architecture diagram.
+- `docs/Testing-and-Validation.md`: Firewall testing procedures, validation results and security limitations.
 - `scripts/lab-firewall.sh`: Idempotent firewall configuration script.
 - `LICENSE`: License governing the use and distribution of this project.
