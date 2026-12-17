@@ -1,7 +1,7 @@
 # proxmox-security-homelab
-Architecture, Security and Administration of a Proxmox VE Homelab: Network segmentation, System hardening, Firewall configuration and Cybersecurity lab (Penetration testing, SQL injection, Vulnerability analysis).
+Architecture, Security and Administration of a Proxmox VE Homelab: Network segmentation, System hardening, Firewall configuration and Cybersecurity lab for future Penetration testing and Vulnerability analysis).
 
-Table of contents
+## Table of contents
 
 ## 1.  Project Overview
 ## 2. Infrastructure
@@ -84,6 +84,8 @@ The following tests have been performed from Kali Linux:
 | IPv6 external connectivity | NO ROUTE (no IPv6 default route) |
 
 Firewall counters were also inspected to confirm that the expected IPv4 filtering rules were triggered.
+
+[Testing and Validation](docs/Testing-and-Validation.md)
 
 ## 6. Results
 
