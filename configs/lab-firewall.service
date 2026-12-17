@@ -1,0 +1,13 @@
+[Unit]
+Description=Firewall rules for isolated cybersecurity lab
+Wants=network-online.target
+After=network-online.target tailscaled.service proxmox-firewall.service pve-firewall.service
+Before=pve-guests.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lab-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
