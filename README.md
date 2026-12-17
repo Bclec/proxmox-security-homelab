@@ -33,8 +33,8 @@ The project focuses on network segmentation, firewall configuration, traffic fil
 
 The infrastructure uses two virtual bridges:
 
-- vmbr0: connected to the home network (Proxmox host: `192.168.0.40`)
-- vmbr1: dedicated isolated cybersecurity lab network (Proxmox host: `10.10.10.1/24`)
+- `vmbr0`: connected to the home network (Proxmox host: `192.168.0.40`)
+- `vmbr1`: dedicated isolated cybersecurity lab network (Proxmox host: `10.10.10.1/24`)
 
 Lab network configuration
 | Component | IP Address |
