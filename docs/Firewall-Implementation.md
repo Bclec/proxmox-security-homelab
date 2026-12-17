@@ -1,8 +1,10 @@
 ## Firewall Implementation
 
-## Overview
+## 1. Overview
 
-The Proxmox host uses custom iptables chains to secure an isolated cybersecurity lab network.
+This document describes the firewall configuration implemented on the Proxmox VE host to isolate the cybersecurity lab network from the home LAN while allowing controlled outbound Internet access.
+
+The firewall uses custom IPv4 and IPv6 iptables chains, with NAT for IPv4 connectivity.
 
 The firewall configuration is designed to:
 
@@ -13,59 +15,107 @@ The firewall configuration is designed to:
 - Apply IPv6 filtering.
 - Preserve firewall rules across system reboots using systemd.
 
-## Custom Firewall Chains
+## 2. Network Architecture
+
+| Interface | Network | Purpose |
+| --- | --- | --- |
+| vmbr0 | 192.168.0.0/24 | Home LAN |
+| vmbr1 | 10.10.10.0/24 | Isolated cybersecurity lab |
+
+The Proxmox host uses 192.168.0.40 on the home LAN and 10.10.10.1 on the lab network.
+
+The lab network has no physical network interface attached to vmbr1.
+
+## 3. Custom Firewall Chains
+
+The script creates five custom chains:
 
 ## IPv4
 | Chain | Purpose |
 | --- | --- |
-| LAB-INPUT | Blocks incoming traffic from the lab bridge to the Proxmox host |
-| LAB-FORWARD | Controls forwarded traffic between the lab and external networks |
-| LAB-NAT | Provides source NAT for outbound lab traffic using MASQUERADE |
+| LAB-INPUT | filters traffic entering the Proxmox host from the lab interface |
+| LAB-FORWARD | controls traffic routed between the lab and other networks |
+| LAB-NAT | applies source NAT to lab traffic leaving through the home LAN interface |
 
 ## IPv6
 | Chain | Purpose |
 | --- | --- |
-| LAB6-INPUT | Blocks incoming IPv6 traffic from the lab bridge to the Proxmox host |
-| LAB6-FORWARD | Blocks IPv6 forwarding involving the lab bridge |
+| LAB6-INPUT | blocks IPv6 traffic entering the Proxmox host from the lab |
+| LAB6-FORWARD | blocks IPv6 forwarding to and from the lab interface |
 
-## IPv4 Traffic Filtering
+## 4. IPv4 Traffic Filtering
 
-The firewall blocks traffic originating from the lab and targeting private or reserved IPv4 address ranges.
+The firewall implements the following rules:
 
-It also validates source addresses arriving through vmbr1 to prevent basic IP spoofing.
+- Blocks traffic arriving at the Proxmox host through vmbr1
+- Rejects forwarded packets entering from the lab with a source address outside 10.10.10.0/24
+- Blocks forwarded traffic from the lab to private, loopback, link-local, carrier-grade NAT and multicast destination ranges
+- Allows established and related return traffic from the home LAN interface to the lab
+- Allows new, established and related outbound connections from the lab to the home LAN interface
+- Drops other forwarded traffic involving vmbr1
 
-Outbound connections from the lab network (10.10.10.0/24) to the home network interface (vmbr0) are allowed.
+These rules prevent the lab from initiating connections to the home LAN through the Proxmox host.
 
-Established and related return traffic is permitted through connection tracking.
+## 5. NAT Configuration
 
-Other forwarded traffic involving the lab bridge is dropped.
+The LAB-NAT chain applies masquerading to traffic originating from 10.10.10.0/24 and leaving through vmbr0.
 
-## NAT Configuration
+This allows lab machines to access the Internet using the Proxmox host's home LAN connection.
 
-The LAB-NAT chain uses the MASQUERADE target to translate source addresses for outbound lab traffic.
+NAT provides address translation; isolation is enforced separately by the forwarding rules.
 
-This allows Kali Linux to access the Internet through the Proxmox host without exposing its private lab IP address directly to the home network.
+## 6. IPv6 Filtering
 
-## IPv6 Filtering
+IPv6 filtering is implemented separately from IPv4.
 
-IPv6 traffic entering or leaving the lab through the Proxmox forwarding path is blocked.
+The firewall blocks IPv6 traffic entering the Proxmox host through vmbr1 and prevents IPv6 forwarding through the lab interface.
 
-Kali Linux did not have an IPv6 default route during testing, so external IPv6 connectivity could not be tested.
+During testing, the Kali VM had no IPv6 default route. Therefore, external IPv6 connectivity could not be tested. The IPv6 firewall rules were configured, but their packet-drop behavior was not independently validated with external traffic.
 
-## Persistence
+## 7. Persistence
 
-Firewall rules are configured by /usr/local/sbin/lab-firewall.sh.
+The firewall script is executed automatically at boot using a dedicated systemd service:
 
-A dedicated systemd service executes the script during system startup to restore the custom firewall configuration.
+## lab-firewall.service
 
-## Validation
+The service configuration includes:
 
-The firewall configuration was validated through:
+- Wants=network-online.target
+- After=network-online.target tailscaled.service proxmox-firewall.service pve-firewall.service
+- Before=pve-guests.service
+- Type=oneshot
+- ExecStart=/usr/local/sbin/lab-firewall.sh
+- RemainAfterExit=yes
 
-- Internet connectivity tests from Kali Linux.
-- DNS resolution tests.
-- Attempts to reach the home router and Proxmox management IP.
-- Inspection of iptables rule counters.
-- Reboot testing to verify firewall persistence.
+This ordering ensures that the firewall script runs after the network and relevant Proxmox firewall services, but before virtual machines and containers are started.
 
-The tests confirmed IPv4 connectivity, home network filtering and persistence after reboot.
+The oneshot service executes the script once. RemainAfterExit=yes keeps the service marked as active after successful execution.
+
+The script uses checks before adding rules, making normal repeated executions idempotent and avoiding duplicate rules.
+
+## 8. Validation and Testing
+
+The firewall was tested from the Kali Linux VM connected to vmbr1.
+
+Observed results:
+
+- Internet connectivity through the Proxmox host was successful
+- ICMP connectivity to the home router and Proxmox management IP was unsuccessful
+- Firewall counters confirmed matching drop rules for traffic targeting the home LAN
+- Outbound and return traffic counters confirmed that permitted Internet traffic was forwarded
+- Firewall rules were verified after a Proxmox reboot
+
+IPv6 external connectivity was not validated because the Kali VM had no IPv6 default route.
+
+## 9. Limitations and Future Improvements
+
+- The host forwarding rules do not filter traffic exchanged directly between virtual machines on the same Layer 2 bridge
+- The current LAB-INPUT rule blocks all IPv4 traffic from the lab to the Proxmox host, including potentially useful management or diagnostic traffic
+- Additional logging and monitoring could improve visibility into blocked traffic
+- Future improvements could include automated firewall tests and centralized log analysis
+
+## 10. Conclusion
+
+The implementation provides network-level isolation between the cybersecurity lab and the home LAN while preserving controlled IPv4 Internet access.
+
+The configuration is persistent across reboots and is applied before guest systems start.
