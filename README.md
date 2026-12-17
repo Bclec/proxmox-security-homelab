@@ -69,6 +69,8 @@ The firewall is configured to:
 - Apply IPv6 filtering
 - Preserve firewall rules after reboot using systemd
 
+[Firewall Implementation](./docs/Firewall-Implementation.md)
+
 ## 5. Security Testing
 
 The following tests have been performed from Kali Linux:
