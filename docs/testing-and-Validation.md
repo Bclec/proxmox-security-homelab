@@ -29,8 +29,8 @@ Testing was performed from the Kali Linux virtual machine connected to the isola
 
 **Tests performed:**
 
-- Ping test to 1.1.1.1
-- DNS resolution and connectivity test using google.com
+- `Ping test to 1.1.1.1`
+- DNS resolution and connectivity test using `google.com`
 
 **Expected result:** Internet connectivity should be available from the lab.
 
@@ -62,7 +62,7 @@ Testing was performed from the Kali Linux virtual machine connected to the isola
 
 **Expected result:** The lab should not be able to reach the Proxmox host through the lab network.
 
-**Observed result:** The ping failed. The custom LAB-INPUT chain is configured to drop IPv4 traffic arriving from vmbr1.
+**Observed result:** The ping failed. The custom `LAB-INPUT` chain is configured to drop IPv4 traffic arriving from `vmbr1`.
 
 **Status:** PASS — ICMP connectivity test
 
@@ -74,12 +74,12 @@ Note: A failed ping confirms that ICMP echo connectivity is unavailable. It does
 
 **Validation performed:**
 
-- Inspection of custom iptables chains
+- Inspection of custom `iptables` chains
 - Inspection of packet counters
 - Verification of accepted outbound traffic and return traffic
 - Verification of dropped traffic targeting private network ranges
 
-**Observed result:** Firewall counters confirmed that traffic was matching the expected ACCEPT and DROP rules.
+**Observed result:** Firewall counters confirmed that traffic was matching the expected `ACCEPT` and `DROP` rules.
 
 **Status:** PASS
 
@@ -90,7 +90,7 @@ Note: A failed ping confirms that ICMP echo connectivity is unavailable. It does
 **Validation performed:**
 
 - Reboot of the Proxmox host
-- Inspection of lab-firewall.service
+- Inspection of `lab-firewall.service`
 - Verification of custom IPv4 and IPv6 chains
 - Verification of NAT configuration and firewall hooks
 
@@ -98,7 +98,9 @@ Note: A failed ping confirms that ICMP echo connectivity is unavailable. It does
 
 The service reported a successful execution and logged:
 
+```text
 Regles du lab verifiees.
+```
 
 **Status:** PASS
 
@@ -124,7 +126,7 @@ IPv6 firewall rules are configured to block forwarding traffic involving vmbr1, 
 The current implementation has several limitations:
 
 - Traffic between virtual machines on the same Layer 2 bridge may not traverse the Proxmox host's FORWARD chain. Therefore, the current rules do not provide isolation between guests connected to vmbr1.
-- The LAB-INPUT rule blocks all IPv4 traffic arriving from vmbr1 to the Proxmox host, rather than selectively allowing specific management services.
+- The `LAB-INPUT` rule blocks all IPv4 traffic arriving from `vmbr1` to the Proxmox host, rather than selectively allowing specific management services
 - IPv6 external connectivity could not be tested because the Kali VM had no IPv6 default route.
 - ICMP connectivity tests alone cannot establish that all network services are inaccessible.
 
