@@ -6,7 +6,7 @@ This document describes the testing and validation procedures performed on the P
 
 The objective is to verify that the isolated lab network can access the Internet while preventing unauthorized access to the home network and the Proxmox host.
 
-Testing was performed from the Kali Linux virtual machine connected to the isolated bridge vmbr1.
+Testing was performed from the Kali Linux virtual machine connected to the isolated bridge `vmbr1`.
 
 ## 2. Lab Environment
 
@@ -29,7 +29,7 @@ Testing was performed from the Kali Linux virtual machine connected to the isola
 
 **Tests performed:**
 
-- Ping to 1.1.1.1
+- Ping test to 1.1.1.1
 - DNS resolution and connectivity test using google.com
 
 **Expected result:** Internet connectivity should be available from the lab.
@@ -85,7 +85,7 @@ Note: A failed ping confirms that ICMP echo connectivity is unavailable. It does
 
 ### Test 5 - Firewall Persistence After Reboot
 
-***Objective:*** Verify that custom firewall rules are automatically restored after a Proxmox reboot.
+**Objective:** Verify that custom firewall rules are automatically restored after a Proxmox reboot.
 
 **Validation performed:**
 
