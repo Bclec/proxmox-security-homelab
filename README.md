@@ -46,7 +46,7 @@ Lab network configuration
 
 The lab uses a dedicated subnet (10.10.10.0/24) and accesses the Internet through the Proxmox host using NAT.
 
-![Network Architecture](./docs/Network-Architecture.svg)
+![Network Architecture](./docs/NetworkArchitecture.svg)
 
 ## 4. Firewall Implementation
 
