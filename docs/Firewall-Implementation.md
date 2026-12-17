@@ -1,6 +1,6 @@
 ## Firewall Implementation
 
-Table of contents:
+Table of contents
 
 ## 1. Overview
 ## 2. Network Architecture
@@ -12,7 +12,6 @@ Table of contents:
 ## 8. Validation and Testing
 ## 9. Limitation and Future Improvements
 ## 10. Conclusion
-
 
 ## 1. Overview
 
