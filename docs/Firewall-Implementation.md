@@ -11,7 +11,7 @@ Table of contents
 ## 7. Persistence
 ## 8. Validation and Testing
 ## 9. Limitation and Future Improvements
-## 10. Conclusion
+## 10. Conclusione
 
 ## 1. Overview
 
