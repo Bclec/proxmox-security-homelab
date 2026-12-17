@@ -102,3 +102,28 @@ The initial lab configuration successfully provides:
 - Perform TCP and UDP filtering tests
 - Integrate network monitoring and intrusion detection
 - Explore SIEM integration and security automation
+
+
+## Repository Structure
+
+```text
+proxmox-security-homelab/
+├── configs/
+│   └── lab-firewall.service
+├── docs/
+│   ├── Firewall-Implementation.md
+│   └── NetworkArchitecture.svg
+├── scripts/
+│   └── lab-firewall.sh
+├── LICENSE
+└── README.md
+```
+
+### Key Files
+
+
+- `configs/lab-firewall.service`: systemd service responsible for applying firewall rules at boot.
+- `docs/Firewall-Implementation.md`: Detailed firewall implementation and validation documentation.
+- `docs/NetworkArchitecture.svg`: Network architecture diagram.
+- `scripts/lab-firewall.sh`: Idempotent firewall configuration script.
+- `LICENSE`: License governing the use and distribution of this project.
