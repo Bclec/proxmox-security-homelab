@@ -12,112 +12,112 @@ Testing was performed from the Kali Linux virtual machine connected to the isola
 
 | Component | Configuration |
 | --- | --- |
-| Hypervisor | Proxmox VE 9.2 |
-| Lab bridge | vmbr1 |
-| Lab subnet | 10.10.10.0/24 |
-| Proxmox lab gateway | 10.10.10.1 |
-| Kali Linux VM | 10.10.10.10 |
-| Home network | 192.168.0.0/24 |
-| Home gateway | 192.168.0.1 |
-| Proxmox management IP | 192.168.0.40 |
+| Hypervisor | `Proxmox VE 9.2` |
+| Lab bridge | `vmbr1` |
+| Lab subnet | `10.10.10.0/24` |
+| Proxmox lab gateway | `10.10.10.1` |
+| Kali Linux VM | `10.10.10.10` |
+| Home network | `192.168.0.0/24` |
+| Home gateway | `192.168.0.1` |
+| Proxmox management IP | `192.168.0.40` |
 
 ## 3. Test Cases and Results
 
-### Test 1 — Internet Connectivity
+### Test 1 - Internet Connectivity
 
-***Objective:*** Verify that the isolated lab can access external network resources.
+**Objective:** Verify that the isolated lab can access external network resources.
 
-***Tests performed:***
+**Tests performed:**
 
 - Ping to 1.1.1.1
 - DNS resolution and connectivity test using google.com
 
-***Expected result:*** Internet connectivity should be available from the lab.
+**Expected result:** Internet connectivity should be available from the lab.
 
-***Observed result:*** Both tests succeeded.
+**Observed result:** Both tests succeeded.
 
-***Status:*** PASS
+**Status:** PASS
 
-### Test 2 — Home Network Isolation
+### Test 2 - Home Network Isolation
 
-***Objective:*** Verify that the lab cannot directly access devices on the home network.
+**Objective:** Verify that the lab cannot directly access devices on the home network.
 
-***Test performed:***
+**Test performed:**
 
-- Ping to the home gateway (192.168.0.1)
+- Ping to the home gateway (`192.168.0.1`)
 
-***Expected result:*** Traffic from the isolated lab to the home network should be blocked.
+**Expected result:** Traffic from the isolated lab to the home network should be blocked.
 
-***Observed result:*** The ping failed. Firewall counters also showed matching dropped traffic for the 192.168.0.0/16 destination range.
+**Observed result:** The ping failed. Firewall counters also showed matching dropped traffic for the `192.168.0.0/16` destination range.
 
-***Status:*** PASS
+**Status:** PASS
 
-### Test 3 — Proxmox Host Isolation
+### Test 3 - Proxmox Host Isolation
 
-***Objective:*** Verify that the lab cannot access the Proxmox host through its management network address.
+**Objective:** Verify that the lab cannot access the Proxmox host through its management network address.
 
-***Test performed:***
+**Test performed:**
 
-- Ping to 192.168.0.40
+- Ping to `192.168.0.40`
 
-***Expected result:*** The lab should not be able to reach the Proxmox host through the lab network.
+**Expected result:** The lab should not be able to reach the Proxmox host through the lab network.
 
-***Observed result:*** The ping failed. The custom LAB-INPUT chain is configured to drop IPv4 traffic arriving from vmbr1.
+**Observed result:** The ping failed. The custom LAB-INPUT chain is configured to drop IPv4 traffic arriving from vmbr1.
 
-***Status:*** PASS — ICMP connectivity test
+**Status:** PASS — ICMP connectivity test
 
 Note: A failed ping confirms that ICMP echo connectivity is unavailable. It does not independently prove that every TCP or UDP service is inaccessible.
 
-### Test 4 — Firewall Rule Counters
+### Test 4 - Firewall Rule Counters
 
-***Objective:*** Verify that firewall rules are processing traffic as expected.
+**Objective:** Verify that firewall rules are processing traffic as expected.
 
-***Validation performed:***
+**Validation performed:**
 
 - Inspection of custom iptables chains
 - Inspection of packet counters
 - Verification of accepted outbound traffic and return traffic
 - Verification of dropped traffic targeting private network ranges
 
-***Observed result:*** Firewall counters confirmed that traffic was matching the expected ACCEPT and DROP rules.
+**Observed result:** Firewall counters confirmed that traffic was matching the expected ACCEPT and DROP rules.
 
-***Status: PASS***
+**Status:** PASS
 
-### Test 5 — Firewall Persistence After Reboot
+### Test 5 - Firewall Persistence After Reboot
 
 ***Objective:*** Verify that custom firewall rules are automatically restored after a Proxmox reboot.
 
-***Validation performed:***
+**Validation performed:**
 
 - Reboot of the Proxmox host
 - Inspection of lab-firewall.service
 - Verification of custom IPv4 and IPv6 chains
 - Verification of NAT configuration and firewall hooks
 
-***Observed result:*** The systemd service executed successfully after reboot. The custom firewall chains, rules and NAT configuration were present.
+**Observed result:** The systemd service executed successfully after reboot. The custom firewall chains, rules and NAT configuration were present.
 
 The service reported a successful execution and logged:
 
 Regles du lab verifiees.
 
-***Status: PASS***
+**Status:** PASS
 
-### Test 6 — IPv6 Connectivity
+### Test 6 - IPv6 Connectivity
 
-***Objective:*** Evaluate IPv6 connectivity from the isolated lab.
+**Objective:** Evaluate IPv6 connectivity from the isolated lab.
 
-***Validation performed:***
+**Validation performed:**
 
 - Inspection of IPv6 network configuration
 - Attempted IPv6 connectivity test
 
-***Observed result:*** The Kali Linux VM had only a link-local IPv6 address and no IPv6 default route.
+**Observed result:** The Kali Linux VM had only a link-local IPv6 address and no IPv6 default route.
 
 The external IPv6 connectivity test could therefore not be completed.
 
 IPv6 firewall rules are configured to block forwarding traffic involving vmbr1, but their behavior against external IPv6 traffic was not validated through this test.
 
-***Status:*** NOT TESTED — No IPv6 default route available.
+**Status:**NOT TESTED - No IPv6 default route available.
 
 ## 4. Security Limitations
 
