@@ -3,7 +3,7 @@ Architecture, Security and Administration of a Proxmox VE Homelab: Network segme
 
 ## Table of contents
 
-## 1.  Project Overview
+## 1. Project Overview
 ## 2. Infrastructure
 ## 3. Network Architecture
 ## 4. Firewall Implementation
@@ -91,9 +91,9 @@ Firewall counters were also inspected to confirm that the expected IPv4 filterin
 
 The initial lab configuration successfully provides: 
 - Internet access from the isolated lab
-- IPv4 filtering between the lab and home network
+- IPv4 firewall rules filtering traffic toward private network ranges
 - NAT through the Proxmox host
-- IPv6 forwarding restrictions configured on the Proxmox host
+- IPv6 forwarding restrictions configured but external IPv6 behavior not yet validated
 - Kali Linux had no IPv6 default route, so external IPv6 connectivity could not be tested.
 - Persistent firewall rules after reboot
 
