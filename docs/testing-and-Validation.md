@@ -119,7 +119,7 @@ The external IPv6 connectivity test could therefore not be completed.
 
 IPv6 firewall rules are configured to block forwarding traffic involving vmbr1, but their behavior against external IPv6 traffic was not validated through this test.
 
-**Status:**NOT TESTED - No IPv6 default route available.
+**Status:** NOT TESTED - No IPv6 default route available.
 
 ## 4. Security Limitations
 
