@@ -1,4 +1,4 @@
-# proxmox-security-homelab
+# Proxmox-security-homelab
 Architecture, Security and Administration of a Proxmox VE Homelab: Network segmentation, System hardening, Firewall configuration and Cybersecurity lab for future Penetration testing and Vulnerability analysis).
 
 ## Table of contents
