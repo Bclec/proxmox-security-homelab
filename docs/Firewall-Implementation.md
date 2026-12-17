@@ -119,11 +119,12 @@ IPv6 external connectivity was not validated because the Kali VM had no IPv6 def
 
 ## 9. Limitations and Future Improvements
 
-- The host forwarding rules do not filter traffic exchanged directly between virtual machines on the same Layer 2 bridge
-- The current LAB-INPUT rule blocks all IPv4 traffic from the lab to the Proxmox host, including potentially useful management or diagnostic traffic
+- Traffic exchanged directly between virtual machines on the same Layer 2 bridge is not filtered by these host FORWARD rules
+- The current LAB-INPUT rule blocks all IPv4 traffic from the lab bridge to the Proxmox host
+- IPv6 external connectivity could not be tested because the Kali VM had no IPv6 default route
 - Additional logging and monitoring could improve visibility into blocked traffic
 - Future improvements could include automated firewall tests and centralized log analysis
-
+- 
 ## 10. Conclusion
 
 The implementation provides network-level isolation between the cybersecurity lab and the home LAN while preserving controlled IPv4 Internet access.
