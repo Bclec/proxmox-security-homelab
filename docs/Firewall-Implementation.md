@@ -124,7 +124,7 @@ IPv6 external connectivity was not validated because the Kali VM had no IPv6 def
 - IPv6 external connectivity could not be tested because the Kali VM had no IPv6 default route
 - Additional logging and monitoring could improve visibility into blocked traffic
 - Future improvements could include automated firewall tests and centralized log analysis
-- 
+  
 ## 10. Conclusion
 
 The implementation provides network-level isolation between the cybersecurity lab and the home LAN while preserving controlled IPv4 Internet access.
