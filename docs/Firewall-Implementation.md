@@ -1,6 +1,6 @@
 ## Firewall Implementation
 
-Table of contents
+## Table of contents
 
 ## 1. Overview
 ## 2. Network Architecture
