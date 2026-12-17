@@ -1,17 +1,4 @@
-## Firewall Implementation
-
-## Table of contents
-
-## 1. Overview
-## 2. Network Architecture
-## 3. Custom Firewall Chain
-## 4. IPv4 Traffic Filtering
-## 5. NAT Configuration
-## 6. IPv6 Traffic Filtering
-## 7. Persistence
-## 8. Validation and Testing
-## 9. Limitation and Future Improvements
-## 10. Conclusion
+# Firewall Implementation
 
 ## 1. Overview
 
