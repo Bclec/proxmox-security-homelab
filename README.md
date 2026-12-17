@@ -46,7 +46,7 @@ Lab network configuration
 
 The lab uses a dedicated subnet (10.10.10.0/24) and accesses the Internet through the Proxmox host using NAT.
 
-![Network-Architecture](./docs/Network-Architecture.drawio.svg)
+![Network Architecture](./docs/Network-Architecture.svg)
 
 ## 4. Firewall Implementation
 
@@ -90,7 +90,7 @@ The initial lab configuration successfully provides:
 - IPv4 filtering between the lab and home network
 - NAT through the Proxmox host
 - IPv6 forwarding restrictions were configured on the Proxmox host
-- Kali Linux had no IPv6 defaulkt route, so external IPv6 connectivity could not be tested. IPv6 forwarding
+- Kali Linux had no IPv6 default route, so external IPv6 connectivity could not be tested. IPv6 forwarding
 - Persistent firewall rules after reboot
 
 ## 7. Future Improvements
