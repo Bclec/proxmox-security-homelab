@@ -21,45 +21,45 @@ The project focuses on network segmentation, firewall configuration, traffic fil
 
 | Component | Configuration |
 | --- | --- |
-| Hypervisor | Proxmox VE 9.2 |
-| Virtualization | KVM/LXC |
-| Security VM | Kali Linux |
-| Lab VM ID | 103 |
-| Firewall | iptables (legacy backend) |
-| Lab network | 10.10.10.0/24 |
-| Home network | 192.168.0.0/24 |
+| Hypervisor | `Proxmox VE 9.2` |
+| Virtualization | `KVM/LXC` |
+| Security VM | `Kali Linux` |
+| Lab VM ID | `103` |
+| Firewall | `iptables` (legacy backend) |
+| Lab network | `10.10.10.0/24` |
+| Home network | `192.168.0.0/24` |
 
 ## 3. Network Architecture
 
 The infrastructure uses two virtual bridges:
 
-- vmbr0: connected to the home network (Proxmox host: 192.168.0.40)
-- vmbr1: dedicated isolated cybersecurity lab network (Proxmox host: 10.10.10.1/24)
+- vmbr0: connected to the home network (Proxmox host: `192.168.0.40`)
+- vmbr1: dedicated isolated cybersecurity lab network (Proxmox host: `10.10.10.1/24`)
 
 Lab network configuration
 | Component | IP Address |
 | --- | --- |
-| Proxmox lab interface | 10.10.10.1/24 |
-| Kali Linux VM | 10.10.10.10/24 |
-| Default gateway | 10.10.10.1 |
-| DNS server | 1.1.1.1 |
+| Proxmox lab interface | `10.10.10.1/24` |
+| Kali Linux VM | `10.10.10.10/24` |
+| Default gateway | `10.10.10.1` |
+| DNS server | `1.1.1.1` |
 
-The lab uses a dedicated subnet (10.10.10.0/24) and accesses the Internet through the Proxmox host using NAT.
+The lab uses a dedicated subnet (`10.10.10.0/24`) and accesses the Internet through the Proxmox host using NAT.
 
 ![Network Architecture](./docs/NetworkArchitecture.svg)
 
 ## 4. Firewall Implementation
 
-Custom iptables chains are used to control network traffic: 
+Custom `iptables` chains are used to control network traffic: 
 
 IPv4 chains:
-- LAB-INPUT: Protects the Proxmox host from incoming traffic arriving through the lab bridge
-- LAB-FORWARD: Controls traffic forwarded between the lab and external networks
-- LAB-NAT: Provides source NAT for outbound lab traffic
+- `LAB-INPUT`: Protects the Proxmox host from incoming traffic arriving through the lab bridge
+- `LAB-FORWARD`: Controls traffic forwarded between the lab and external networks
+- `LAB-NAT`: Provides source NAT for outbound lab traffic
 
 IPv6 chains:
-- LAB6-INPUT: Blocks incoming lab traffic to the Proxmox host
-- LAB6-FORWARD: Blocks forwarded IPv6 traffic involving the lab
+- `LAB6-INPUT`: Blocks incoming lab traffic to the Proxmox host
+- `LAB6-FORWARD`: Blocks forwarded IPv6 traffic involving the lab
 
 The firewall is configured to:
 
