@@ -87,24 +87,21 @@ During testing, the Kali VM had no IPv6 default route. Therefore, external IPv6 
 
 ## 7. Persistence
 
-The firewall script is executed automatically at boot using a dedicated systemd service:
+Firewall rules are configured by /usr/local/sbin/lab-firewall.sh.
 
-## lab-firewall.service
+A dedicated systemd service, lab-firewall.service, executes the script during system startup.
 
 The service configuration includes:
 
-- Wants=network-online.target
 - After=network-online.target tailscaled.service proxmox-firewall.service pve-firewall.service
 - Before=pve-guests.service
 - Type=oneshot
 - ExecStart=/usr/local/sbin/lab-firewall.sh
 - RemainAfterExit=yes
 
-This ordering ensures that the firewall script runs after the network and relevant Proxmox firewall services, but before virtual machines and containers are started.
+This ensures that the firewall script runs after the network and relevant Proxmox firewall services, but before virtual machines and containers are started.
 
-The oneshot service executes the script once. RemainAfterExit=yes keeps the service marked as active after successful execution.
-
-The script uses checks before adding rules, making normal repeated executions idempotent and avoiding duplicate rules.
+The service has been verified after a Proxmox reboot.
 
 ## 8. Validation and Testing
 
