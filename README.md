@@ -114,6 +114,7 @@ proxmox-security-homelab/
 ├── docs/
 │   ├── Firewall-Implementation.md
 │   ├── NetworkArchitecture.svg
+│   ├── Tailscale-ACL-and-Remote-Access.md
 │   └── Testing-and-Validation.md
 ├── scripts/
 │   └── lab-firewall.sh
