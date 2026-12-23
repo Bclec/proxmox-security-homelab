@@ -126,7 +126,7 @@ IPv6 firewall rules are configured to block forwarding traffic involving vmbr1, 
 The current implementation has several limitations:
 
 - Traffic between virtual machines on the same Layer 2 bridge may not traverse the Proxmox host's FORWARD chain. Therefore, the current rules do not provide isolation between guests connected to vmbr1.
-- The `LAB-INPUT` rule blocks all IPv4 traffic arriving from `vmbr1` to the Proxmox host, rather than selectively allowing specific management services
+- The `LAB-INPUT` rule blocks all IPv4 traffic arriving from `vmbr1` to the Proxmox host, rather than selectively allowing specific management services.
 - IPv6 external connectivity could not be tested because the Kali VM had no IPv6 default route.
 - ICMP connectivity tests alone cannot establish that all network services are inaccessible.
 
