@@ -54,7 +54,7 @@ Testing was performed from the Kali Linux virtual machine connected to the isola
 
 ### Test 3 - Proxmox Host Isolation
 
-**Objective:** Verify that the lab cannot access the Proxmox host through its management network address.
+**Objective:** Verify that the lab cannot reach the Proxmox host through its home network management address.
 
 **Test performed:**
 
