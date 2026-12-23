@@ -68,7 +68,7 @@ The firewall is configured to:
 - Allow outbound Internet connectivity
 - Permit established return traffic
 - Block IPv6 traffic entering the Proxmox host through the lab bridge and restrict IPv6 forwarding involving the lab.
-- Preserve firewall rules after reboot using systemd
+- Automatically apply firewall rules at boot through systemd
 
 [Firewall Implementation](./docs/Firewall-Implementation.md)
 
