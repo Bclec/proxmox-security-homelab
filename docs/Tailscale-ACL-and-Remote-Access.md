@@ -124,7 +124,7 @@ nc -vz -w 3 100.121.213.9 8006
 
 - Successful TCP connections confirm that the tested service is reachable.
 - HTTP 200 OK confirms that the Juice Shop web application responded.
-- The Kali-to-Proxmox timeout is consistent with the intended ACL restriction.
+- The Kali to Proxmox TCP 8006 connection timed out. This is consistent with the intended ACL restriction, but the timeout alone does not prove that the ACL was the cause.
 - The inverse host lookup failed: Unknown host message from Netcat is a reverse-DNS warning. It does not prevent testing the IP connection.
 
 ## 6. Pending validation
