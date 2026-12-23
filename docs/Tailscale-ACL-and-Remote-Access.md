@@ -137,7 +137,9 @@ The following destinations were offline during the latest Tailscale status check
 
 Their PC to VM access permissions are configured but have not yet been validated with connectivity tests.
 
-The PC to Proxmox TCP 22 permission and the PC-to-Kali TCP 22 permission have been configured; the latter was tested successfully. The Proxmox TCP 22 connection has not yet been tested.
+The PC-to-Kali TCP 22 connection was tested successfully.
+
+The PC-to-Proxmox TCP 22 permission is configured but has not yet been tested.
 
 ## 7. Routing and network considerations
 
