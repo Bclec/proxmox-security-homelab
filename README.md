@@ -92,7 +92,7 @@ Firewall counters were also inspected to confirm that the expected IPv4 filterin
 
 Tailscale is used to provide secure remote access to the Proxmox homelab.
 
-A Grants-based access policy restricts connectivity between authorized devices and services.
+A Tailscale Grants-based access policy explicitly defines permitted connectivity between authorized devices and services. All other connections are denied by default.
 
 The policy allows:
 
@@ -107,7 +107,7 @@ Connectivity tests were performed to validate selected permitted and restricted 
 
 ## 7. Results
 
-The initial lab configuration successfully provides: 
+The current lab configuration provides the following validated capabilities:
 - Internet access from the isolated lab
 - IPv4 firewall rules filtering traffic toward private network ranges
 - IPv6 forwarding restrictions configured; external IPv6 connectivity remains untested because Kali Linux has no default route.
