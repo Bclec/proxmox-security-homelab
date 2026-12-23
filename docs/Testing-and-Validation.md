@@ -94,7 +94,7 @@ Note: A failed ping confirms that ICMP echo connectivity is unavailable. It does
 - Verification of custom IPv4 and IPv6 chains
 - Verification of NAT configuration and firewall hooks
 
-**Observed result:** The systemd service executed successfully after reboot. The custom firewall chains, rules and NAT configuration were present.
+**Observed result:** The systemd service executed successfully after reboot. The custom firewall chains, rules, NAT configuration and firewall hooks were present after startup.
 
 The service reported a successful execution and logged:
 
