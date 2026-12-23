@@ -121,7 +121,13 @@ proxmox-security-homelab/
 ├── LICENSE
 └── README.md
 ```
+## Documentation
 
+- [Firewall Implementation](docs/Firewall-Implementation.md)
+- [Network Architecture](docs/NetworkArchitecture.svg)
+- [Tailscale ACL and Remote Access](docs/Tailscale-ACL-and-Remote-Access.md)
+- [Testing and Validation](docs/Testing-and-Validation.md)
+    
 ### Key Files
 
 
