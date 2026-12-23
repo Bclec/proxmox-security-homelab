@@ -24,8 +24,8 @@ The project focuses on network segmentation, firewall configuration, traffic fil
 | --- | --- |
 | Hypervisor | `Proxmox VE 9.2` |
 | Virtualization | `KVM/LXC` |
-| Security VM | `Kali Linux (VM103)` |
-| Target VM  | `Debian Linux (VM104)` |
+| Security VM | `Kali Linux (VM 103)` |
+| Target VM  | `Debian Linux (VM 104)` |
 | Firewall | `iptables` (legacy backend) |
 | Lab network | `10.10.10.0/24` |
 | Home network | `192.168.0.0/24` |
