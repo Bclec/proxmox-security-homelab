@@ -107,7 +107,7 @@ Connectivity tests were performed to validate selected permitted and restricted 
 
 ## 7. Results
 
-The current lab configuration provides the following validated capabilities:
+The current lab configuration provides the following capabilities, with validation status documented below:
 - Internet access from the isolated lab
 - IPv4 firewall rules filtering traffic toward private network ranges
 - IPv6 forwarding restrictions configured; external IPv6 connectivity remains untested because Kali Linux has no default route.
