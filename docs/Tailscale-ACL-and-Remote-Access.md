@@ -46,63 +46,65 @@ No smartphone administration access is included in this policy.
 
 The following rules represent the configured network permissions:
 
+```json
 {
 
-  "src": `["100.90.205.75"]`,
+  "src": ["100.90.205.75"],
   
-  "dst": `["100.121.213.9"]`,
+  "dst": ["100.121.213.9"],
   
-  "ip": `["tcp:22", "tcp:8006"]`
+  "ip": ["tcp:22", "tcp:8006"]
   
 },
 
 {
 
-  "src": `["100.90.205.75"]`,
+  "src": ["100.90.205.75"],
   
   "dst": [
   
-`"100.116.10.63"`,
+"100.116.10.63",
   
-`"100.104.96.101"`,
+"100.104.96.101",
 
-`"100.121.35.59"`
+"100.121.35.59"
 
   ],
   
-  "ip": `["*"]`
+  "ip": ["*"]
   
 },
 
 {
 
-  "src": `["100.90.205.75"]`,
+  "src": ["100.90.205.75"],
   
-  "dst": `["100.103.92.50"]`,
+  "dst": ["100.103.92.50"],
   
-  "ip": `["tcp:22"]`
-  
-},
-
-{
-
-  "src": `["100.90.205.75"]`,
-  
-  "dst": `["100.119.82.70"]`,
-  
-  "ip": `["tcp:22", "tcp:3000"]`
+  "ip": ["tcp:22"]
   
 },
 
 {
 
-  "src": `["100.103.92.50"]`,
+  "src": ["100.90.205.75"],
   
-  "dst": `["100.119.82.70"]`,
+  "dst": ["100.119.82.70"],
   
-  "ip": `["tcp:22", "tcp:3000"]`
+  "ip": ["tcp:22", "tcp:3000"]
+  
+},
+
+{
+
+  "src": ["100.103.92.50"],
+  
+  "dst": ["100.119.82.70"],
+  
+  "ip": ["tcp:22", "tcp:3000"]
   
 }
+```
 
 The previous catch-all allow rule (src: `["*"]`, dst: `["*"]`, ip: `["*"]`) was removed.
 
@@ -125,7 +127,7 @@ Tests were performed after saving the ACL policy.
 ### Test commands
 
 Windows PowerShell:
-
+```powershell
 Test-NetConnection 100.121.213.9 -Port 8006
 
 Test-NetConnection 100.119.82.70 -Port 3000
@@ -133,14 +135,16 @@ Test-NetConnection 100.119.82.70 -Port 3000
 Test-NetConnection 100.119.82.70 -Port 22
 
 Test-NetConnection 100.103.92.50 -Port 22
+```
 
 Kali Linux:
-
+```bash
 curl -I --connect-timeout 5 http://100.119.82.70:3000
 
 nc -vz -w 3 100.119.82.70 22
 
 nc -vz -w 3 100.121.213.9 8006
+```
 
 ### Results interpretation
 
