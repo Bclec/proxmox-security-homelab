@@ -103,11 +103,8 @@ Tests were performed after saving the ACL policy.
 Windows PowerShell:
 ```powershell
 Test-NetConnection 100.121.213.9 -Port 8006
-
 Test-NetConnection 100.119.82.70 -Port 3000
-
 Test-NetConnection 100.119.82.70 -Port 22
-
 Test-NetConnection 100.103.92.50 -Port 22
 ```
 
