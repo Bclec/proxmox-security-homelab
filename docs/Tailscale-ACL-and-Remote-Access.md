@@ -100,7 +100,8 @@ Tests were performed after saving the ACL policy.
 
 ### Test commands
 
-Windows PowerShell:
+**Windows PowerShell:**
+
 ```powershell
 Test-NetConnection 100.121.213.9 -Port 8006
 Test-NetConnection 100.119.82.70 -Port 3000
@@ -108,7 +109,8 @@ Test-NetConnection 100.119.82.70 -Port 22
 Test-NetConnection 100.103.92.50 -Port 22
 ```
 
-Kali Linux:
+**Kali Linux:**
+
 ```bash
 curl -I --connect-timeout 5 http://100.119.82.70:3000
 nc -vz -w 3 100.119.82.70 22
