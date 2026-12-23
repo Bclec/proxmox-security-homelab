@@ -74,9 +74,9 @@ During testing, the Kali VM had no IPv6 default route. Therefore, external IPv6 
 
 ## 7. Persistence
 
-Firewall rules are configured by /usr/local/sbin/lab-firewall.sh.
+`Firewall rules are configured by `/usr/local/sbin/lab-firewall.sh`.
 
-A dedicated systemd service, lab-firewall.service, executes the script during system startup.
+A dedicated systemd service, `lab-firewall.service`, executes the script during system startup.
 
 The service configuration includes:
 
