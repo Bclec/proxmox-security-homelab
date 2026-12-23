@@ -8,8 +8,9 @@ Architecture, Security and Administration of a Proxmox VE Homelab: Network segme
 3. Network Architecture
 4. Firewall Implementation
 5. Security Testing
-6. Results
-7. Future Improvements
+6. Remote Access (Tailscale)
+7. Results
+8. Future Improvements
 
 ## 1. Project Overview 
 
@@ -87,7 +88,24 @@ Firewall counters were also inspected to confirm that the expected IPv4 filterin
 
 [Testing and Validation](docs/Testing-and-Validation.md)
 
-## 6. Results
+## 6. Remote Access (Tailscale)
+
+Tailscale is used to provide secure remote access to the Proxmox homelab.
+
+A Grants-based access policy restricts connectivity between authorized devices and services.
+
+The policy allows:
+
+- Administrative access from the personal Windows 11 PC to Proxmox.
+- Controlled access to selected lab machines.
+- Restricted communication between Kali Linux and the Debian Juice Shop VM.
+- No smartphone administration access.
+
+Connectivity tests were performed to validate selected permitted and restricted connections. Some device permissions remain pending validation.
+
+[Tailscale ACL and Remote Access](docs/Tailscale-ACL-and-Remote-Access.md)
+
+## 7. Results
 
 The initial lab configuration successfully provides: 
 - Internet access from the isolated lab
@@ -96,13 +114,14 @@ The initial lab configuration successfully provides:
 - NAT through the Proxmox host
 - Persistent firewall rules after reboot
 
-## 7. Future Improvements
+## 8. Future Improvements
 
-- Deploy vulnerable target machines
-- Implement inter-VM firewall policies
-- Perform TCP and UDP filtering tests
-- Integrate network monitoring and intrusion detection
-- Explore SIEM integration and security automation
+- Validate access permissions for all Tailscale devices.
+- Implement inter-VM firewall policies.
+- Perform additional TCP and UDP filtering tests.
+- Integrate network monitoring and intrusion detection.
+- Explore SIEM integration and security automation.
+- Expand vulnerability analysis and penetration testing within the isolated lab.
 
 
 ## Repository Structure
