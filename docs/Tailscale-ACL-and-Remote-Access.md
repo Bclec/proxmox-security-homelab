@@ -114,9 +114,7 @@ Test-NetConnection 100.103.92.50 -Port 22
 Kali Linux:
 ```bash
 curl -I --connect-timeout 5 http://100.119.82.70:3000
-
 nc -vz -w 3 100.119.82.70 22
-
 nc -vz -w 3 100.121.213.9 8006
 ```
 
