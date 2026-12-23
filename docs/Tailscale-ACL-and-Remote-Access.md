@@ -165,8 +165,10 @@ Tailscale ACLs control access to tailnet devices and advertised routes. They sho
 
 ## 9. Conclusion
 
-The Tailscale ACL policy was saved successfully and the tested connections behaved consistently with the intended access rules.
+The Tailscale ACL policy was saved successfully. The tested connections behaved consistently with the intended access rules.
 
-The personal Windows 11 PC is the primary administration endpoint. Kali Linux has restricted access to the Debian Juice Shop VM, while access to the Proxmox web interface from Kali was not successful.
+The personal Windows 11 PC is the primary administration endpoint. Access from the PC to the Proxmox web interface (TCP 8006) was successful. Kali Linux has restricted access to the Debian Juice Shop VM through TCP 22 and TCP 3000.
 
-Validation of CT100, Linux Mint VM101 and Windows 11 VM102 remains pending because those devices were offline during testing.
+Access from Kali Linux to the Proxmox web interface (TCP 8006) timed out, which is consistent with the intended ACL restriction, although the timeout alone does not prove that the ACL caused it.
+
+Validation of CT100, Linux Mint VM101 and Windows 11 VM102 remains pending because those devices were offline during testing. The PC-to-Proxmox TCP 22 permission is also configured but has not yet been tested.
