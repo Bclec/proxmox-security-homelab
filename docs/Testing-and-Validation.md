@@ -134,7 +134,7 @@ These limitations should be considered when extending the lab.
 
 ## 5. Conclusion
 
-The tests confirmed that the isolated lab can access the Internet while the tested ICMP paths to the home gateway and Proxmox management address are unavailable.
+The tests confirmed that the isolated lab can access the Internet while the tested ICMP connectivity paths to the home gateway and Proxmox management address are blocked.
 
 Firewall counters provided additional evidence that the expected filtering rules were being applied.
 
