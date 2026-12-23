@@ -24,8 +24,8 @@ The project focuses on network segmentation, firewall configuration, traffic fil
 | --- | --- |
 | Hypervisor | `Proxmox VE 9.2` |
 | Virtualization | `KVM/LXC` |
-| Security VM | `Kali Linux` |
-| Lab VM ID | `103` |
+| Security VM | `Kali Linux (VM103)` |
+| Target VM  | `Debian Linux (VM104)` |
 | Firewall | `iptables` (legacy backend) |
 | Lab network | `10.10.10.0/24` |
 | Home network | `192.168.0.0/24` |
@@ -67,7 +67,7 @@ The firewall is configured to:
 - Block access from the lab to the home network
 - Allow outbound Internet connectivity
 - Permit established return traffic
-- Apply IPv6 filtering
+- Block IPv6 traffic entering the Proxmox host through the lab bridge and restrict IPv6 forwarding involving the lab.
 - Preserve firewall rules after reboot using systemd
 
 [Firewall Implementation](./docs/Firewall-Implementation.md)
@@ -112,7 +112,7 @@ The current lab configuration provides the following capabilities, with validati
 - IPv4 firewall rules filtering traffic toward private network ranges
 - IPv6 forwarding restrictions configured; external IPv6 connectivity remains untested because Kali Linux has no default route.
 - NAT through the Proxmox host
-- Persistent firewall rules after reboot
+- Automatic application of firewall rules at boot through systemd
 
 ## 8. Future Improvements
 
@@ -154,5 +154,5 @@ proxmox-security-homelab/
 - `docs/Firewall-Implementation.md`: Detailed firewall implementation and validation documentation.
 - `docs/NetworkArchitecture.svg`: Network architecture diagram.
 - `docs/Testing-and-Validation.md`: Firewall testing procedures, validation results and security limitations.
-- `scripts/lab-firewall.sh`: Idempotent firewall configuration script.
+- `scripts/lab-firewall.sh`: Script that creates and verifies the custom firewall chains and rules.
 - `LICENSE`: License governing the use and distribution of this project.
