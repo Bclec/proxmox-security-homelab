@@ -129,17 +129,17 @@ nc -vz -w 3 100.121.213.9 8006
 
 ## 6. Pending validation
 
-The following destinations were offline during the latest Tailscale status check:
+The following devices were offline during the latest Tailscale status check:
 
 - CT100
 - Linux Mint VM101
 - Windows 11 VM102
 
-Their PC to VM access permissions are configured but have not yet been validated with connectivity tests.
+Their PC-to-device access permissions are configured but have not yet been validated through connectivity tests.
 
-The PC to Kali TCP 22 connection was tested successfully.
+The PC-to-Kali TCP 22 connection was tested successfully.
 
-The PC to Proxmox TCP 22 permission is configured but has not yet been tested.
+The PC-to-Proxmox TCP 22 permission is configured but has not yet been tested.
 
 ## 7. Routing and network considerations
 
