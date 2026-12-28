@@ -150,9 +150,10 @@ proxmox-security-homelab/
 ### Key Files
 
 
-- `configs/lab-firewall.service`: systemd service responsible for applying firewall rules at boot.
+- `configs/lab-firewall.service`: Systemd service responsible for applying firewall rules at boot.
 - `docs/Firewall-Implementation.md`: Detailed firewall implementation and validation documentation.
 - `docs/NetworkArchitecture.svg`: Network architecture diagram.
+- `docs/Tailscale-ACL-and-Remote-Access.md`: Documentation of Tailscale access policies, device permissions, remote access configuration, and connectivity validation. 
 - `docs/Testing-and-Validation.md`: Firewall testing procedures, validation results and security limitations.
 - `scripts/lab-firewall.sh`: Script that creates and verifies the custom firewall chains and rules.
 - `LICENSE`: License governing the use and distribution of this project.
