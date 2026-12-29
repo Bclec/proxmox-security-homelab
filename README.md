@@ -11,6 +11,7 @@ Architecture, Security and Administration of a Proxmox VE Homelab: Network segme
 6. Remote Access (Tailscale)
 7. Results
 8. Future Improvements
+9. Security Projects
 
 ## 1. Project Overview 
 
