@@ -4,33 +4,36 @@
 
 This project demonstrates a SQL Injection (SQLi) vulnerability in OWASP Juice Shop, followed by a practical remediation and security validation.
 
-The exercise was performed in an isolated Proxmox homelab environment using:
+The exercise was conducted in an isolated Proxmox homelab environment.
 
-- **Burp Suite** – HTTP request interception and testing.
-- **Wireshark** – Network traffic capture and analysis.
-- **Docker** – Running independent Juice Shop instances.
-- **Kali Linux** – Security testing workstation.
-- **Debian** – Host running the Juice Shop containers.
+The main objectives were to:
 
-The objective was to understand how SQL Injection works, identify suspicious network traffic, apply a remediation, and compare the results before and after the fix.
+- Understand how SQL Injection works.
+- Exploit a vulnerable login endpoint using Burp Suite.
+- Analyze HTTP traffic with Wireshark.
+- Apply a SQL parameterization fix.
+- Validate the remediation by comparing vulnerable and patched instances.
 
 ## 2. Lab Environment
 
 | Component | Configuration |
 |---|---|
-| Kali Linux | `10.10.10.10` |
-| Debian server | `10.10.10.20` |
-| Vulnerable instance | TCP port `3000` |
-| Patched test instance | TCP port `3001` |
+| Hypervisor | Proxmox VE |
+| Attacker workstation | Kali Linux |
+| Target server | Debian |
+| Kali IP | `10.10.10.10` |
+| Debian IP | `10.10.10.20` |
 | Application | OWASP Juice Shop |
-| Network | Isolated Proxmox lab network |
+| Vulnerable instance | `10.10.10.20:3000` |
+| Patched test instance | `10.10.10.20:3001` |
+| Deployment | Docker containers |
 
 Two independent Juice Shop containers were used:
 
-- Port 3000: Original vulnerable instance.
-- Port 3001: Test instance with a patched login SQL query.
+- **Port 3000:** Original vulnerable instance.
+- **Port 3001:** Test instance with a patched login SQL query.
 
-## 3. SQL Injection Demonstration
+## 3. Vulnerability Identification and Exploitation
 
 The login endpoint was tested:
 
@@ -42,38 +45,51 @@ A SQL Injection payload was submitted in the email field:
 ' OR 1=1-- 
 ```
 
-### Vulnerable instance – Port 3000
+The payload manipulates the SQL condition by introducing a condition that evaluates to true.
+
+### 3.1 Vulnerable Instance – Port 3000
+
+The request was sent using Burp Suite Repeater.
 
 **Observed result:**
 
 - HTTP response: `200 OK`
 - Authentication bypass successfully demonstrated.
-- The application returned the administrator identity `admin@juice-sh.op`.
+- The application returned the administrator identity: `admin@juice-sh.op`.
 
-This confirmed that the login query was vulnerable to SQL Injection.
+#### Burp Suite – Successful SQL Injection
 
-### Network traffic analysis
+![Burp Suite HTTP 200](screenshots/SQLi3000Burp200OK.png)
+
+#### Burp Suite – Administrator Authentication
+
+![Administrator authentication result](screenshots/SQLi3000BurpAdmin.png)
+
+## 4. Network Traffic Analysis – Wireshark
 
 Wireshark was used to capture HTTP traffic between Kali Linux and the Debian server.
 
-The captured request exposed the JSON login body, including the SQL Injection payload.
+The captured login request exposed the JSON body, including the SQL Injection payload.
 
 This demonstrated that HTTP traffic on the isolated lab network was readable during packet capture.
 
-## 4. Remediation
+#### Wireshark – Vulnerable Instance (Port 3000)
 
-The login SQL query in the test container was modified to use parameterized SQL bindings.
+![Wireshark SQL Injection on port 3000](screenshots/SQLi3000Wireshark.png)
 
-Instead of directly inserting user input into the SQL statement, the application passes the email and password as separate parameters.
+## 5. Remediation – Parameterized SQL Queries
 
-Example:
+The vulnerable login query used direct string interpolation of user-controlled input.
+
+The test instance was modified to use parameterized SQL bindings.
+
+Instead of inserting user input directly into the SQL statement, the application passes the values separately.
+
+Example of the patched query:
 
 ```javascript
 models.sequelize.query(
-  `SELECT * FROM Users
-   WHERE email = $1
-   AND password = $2
-   AND deletedAt IS NULL`,
+  `SELECT * FROM Users WHERE email = $1 AND password = $2 AND deletedAt IS NULL`,
   {
     bind: [
       req.body.email || "",
@@ -85,54 +101,75 @@ models.sequelize.query(
 )
 ```
 
-**Important:** This modification was applied to the compiled JavaScript login route inside the test container. It was not a complete source-code rebuild or a comprehensive security fix for the entire application.
+This ensures that user input is treated as data rather than executable SQL syntax.
 
-## 5. Validation – Before and After
+**Implementation note:** The modification was applied directly to the compiled JavaScript login route inside the test container. The original vulnerable container remained unchanged. This was a targeted demonstration of login SQLi remediation, not a complete security fix or rebuild of the entire application.
 
-| Test | Port 3000 | Port 3001 |
+## 6. Remediation Validation – Port 3001
+
+The exact same SQL Injection payload was submitted to the patched test instance.
+
+**Observed result:**
+
+- HTTP response: `401 Unauthorized`
+- Authentication bypass: unsuccessful.
+- The application rejected the login attempt.
+
+#### Burp Suite – SQL Injection Rejected
+
+![Burp Suite HTTP 401](screenshots/SQLi3001Burp.png)
+
+#### Wireshark – Patched Instance (Port 3001)
+
+![Wireshark SQL Injection on port 3001](screenshots/SQLi3001Wireshark.png)
+
+An important observation is that Wireshark still captured the SQL Injection payload on port 3001.
+
+This illustrates the distinction between network visibility and application-layer protection: monitoring can reveal an attack attempt, while parameterized queries prevent the tested SQL injection from being interpreted as SQL code.
+
+## 7. Before and After Comparison
+
+| Test | Vulnerable – Port 3000 | Patched – Port 3001 |
 |---|---|---|
-| SQL Injection payload | Accepted | Rejected |
+| SQLi payload submitted | Yes | Yes |
 | HTTP response | `200 OK` | `401 Unauthorized` |
-| Authentication bypass | Successful | Blocked |
+| Administrator authentication | Successful | Rejected |
+| Payload visible in Wireshark | Yes | Yes |
+| Login SQL query | Direct interpolation | Parameterized query |
 
-The same payload was used against both instances.
+The comparison confirms that the tested login SQL Injection was successfully mitigated in the patched test instance.
 
-The patched instance rejected the malicious login attempt while the vulnerable instance accepted it.
+## 8. Tools and Skills
 
-Wireshark continued to capture the payload on both instances. This illustrates the difference between observing an attack at network level and preventing it at application level.
+**Tools**
+- Proxmox VE
+- Kali Linux
+- Debian Linux
+- Docker
+- Burp Suite
+- Wireshark
+- OWASP Juice Shop
 
-## 6. Tools and Skills
-
+**Skills demonstrated**
 - SQL Injection fundamentals
-- HTTP request analysis
-- Burp Suite Repeater
-- Wireshark packet inspection
+- HTTP request manipulation
+- Burp Suite Repeater testing
+- Network traffic analysis
 - Docker container management
 - SQL parameterized queries
-- Basic application security remediation
+- Vulnerability remediation and validation
 - Red Team and Blue Team fundamentals
 
-## 7. Screenshots
-
-Evidence will be added to the `screenshots/` directory.
-
-Planned evidence:
-
-- Burp Suite – Successful SQL Injection on port 3000.
-- Wireshark – SQL Injection payload captured on port 3000.
-- Burp Suite – Rejected SQL Injection on port 3001.
-- Wireshark – SQL Injection payload captured on port 3001.
-
-## 8. Lessons Learned
+## 9. Lessons Learned
 
 This exercise demonstrated that:
 
-1. Unsanitized user input can lead to SQL Injection vulnerabilities.
-2. SQL parameter binding helps prevent user input from being interpreted as SQL code.
-3. Network monitoring can expose suspicious HTTP requests.
-4. Capturing a malicious request does not automatically mean the application is vulnerable.
-5. Security testing should include both exploitation and remediation validation.
+1. Directly interpolating user-controlled input into SQL queries can introduce SQL Injection vulnerabilities.
+2. Parameterized queries help prevent SQL injection by separating data from SQL instructions.
+3. Wireshark can expose sensitive information transmitted over unencrypted HTTP.
+4. Network monitoring and application-layer protection serve different security purposes.
+5. Security remediation should always be followed by validation using the same test case.
 
----
+## 10. Disclaimer
 
-**Disclaimer:** This project was conducted exclusively in an authorized, isolated homelab environment for educational purposes.
+This project was conducted exclusively in an authorized and isolated homelab environment for educational and cybersecurity training purposes.
