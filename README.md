@@ -123,6 +123,18 @@ The current lab configuration provides the following capabilities, with validati
 - Explore SIEM integration and security automation.
 - Expand vulnerability analysis and penetration testing within the isolated lab.
 
+## 9. Security Projects
+
+### OWASP Juice Shop – SQL Injection Lab
+
+Hands-on SQL Injection exploitation, network traffic analysis and remediation in an isolated Proxmox homelab.
+
+- Exploitation of a vulnerable login endpoint using Burp Suite.
+- HTTP traffic inspection with Wireshark.
+- SQL parameterization remediation.
+- Before-and-after security validation using vulnerable and patched instances.
+
+[View the SQL Injection Lab](projects/juice-shop-sqli-lab/README.md)
 
 ## Repository Structure
 
