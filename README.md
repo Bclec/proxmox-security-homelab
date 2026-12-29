@@ -148,6 +148,9 @@ proxmox-security-homelab/
 │   ├── NetworkArchitecture.svg
 │   ├── Tailscale-ACL-and-Remote-Access.md
 │   └── Testing-and-Validation.md
+├── projects/
+│   ├── screenshots/
+│   └── README.md
 ├── scripts/
 │   └── lab-firewall.sh
 ├── LICENSE
