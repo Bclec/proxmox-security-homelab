@@ -149,8 +149,9 @@ proxmox-security-homelab/
 │   ├── Tailscale-ACL-and-Remote-Access.md
 │   └── Testing-and-Validation.md
 ├── projects/
-│   ├── screenshots/
-│   └── README.md
+│   └── juice-shop-sqli-lab/
+│       ├── screenshots/
+│       └── README.md
 ├── scripts/
 │   └── lab-firewall.sh
 ├── LICENSE
