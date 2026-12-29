@@ -105,6 +105,8 @@ This ensures that user input is treated as data rather than executable SQL synta
 
 **Implementation note:** The fix was applied directly to the compiled `build/routes/login.js` file inside the test container. The original TypeScript source was not modified, and the application was not rebuilt.
 
+**Scope:** This remediation addresses the login SQL query only. It does not establish that other application endpoints are free from SQL Injection vulnerabilities.
+
 ## 6. Remediation Validation – Port 3001
 
 The exact same SQL Injection payload was submitted to the patched test instance.
@@ -114,6 +116,7 @@ The exact same SQL Injection payload was submitted to the patched test instance.
 - HTTP response: `401 Unauthorized`
 - Authentication bypass: unsuccessful.
 - The application rejected the login attempt.
+- Legitimate authentication: successful on both instances.
 
 #### Burp Suite – SQL Injection Rejected
 
@@ -168,7 +171,7 @@ This exercise demonstrated that:
 2. Parameterized queries help prevent SQL injection by separating data from SQL instructions.
 3. Wireshark can expose sensitive information transmitted over unencrypted HTTP.
 4. Network monitoring and application-layer protection serve different security purposes.
-5. Security remediation should always be followed by validation using the same test case.
+5. Security remediation should be validated using both negative tests (attack attempts) and positive tests (legitimate application behavior).
 
 ## 10. Disclaimer
 
