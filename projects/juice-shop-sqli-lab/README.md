@@ -101,7 +101,7 @@ models.sequelize.query(
 )
 ```
 
-This ensures that user input is treated as data rather than executable SQL syntax.
+This ensures that user-supplied values are treated as data rather than executable SQL syntax within this query.
 
 **Implementation note:** The fix was applied directly to the compiled `build/routes/login.js` file inside the test container. The original TypeScript source was not modified, and the application was not rebuilt.
 
@@ -116,7 +116,7 @@ The exact same SQL Injection payload was submitted to the patched test instance.
 - HTTP response: `401 Unauthorized`
 - Authentication bypass: unsuccessful.
 - The application rejected the login attempt.
-- Legitimate authentication: successful on both instances.
+- Legitimate login using valid credentials: successful on both instances.
 
 #### Burp Suite – SQL Injection Rejected
 
