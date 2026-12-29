@@ -103,7 +103,7 @@ models.sequelize.query(
 
 This ensures that user input is treated as data rather than executable SQL syntax.
 
-**Implementation note:** The fix was applied directly to the compiled build/routes/login.js file inside the test container. The original TypeScript source was not modified, and the application was not rebuilt.
+**Implementation note:** The fix was applied directly to the compiled `build/routes/login.js` file inside the test container. The original TypeScript source was not modified, and the application was not rebuilt.
 
 ## 6. Remediation Validation – Port 3001
 
