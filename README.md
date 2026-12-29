@@ -93,7 +93,7 @@ Firewall counters were also inspected to confirm that the expected IPv4 filterin
 
 Tailscale is used to provide secure remote access to the Proxmox homelab.
 
-A Tailscale Grants-based access policy explicitly defines permitted connectivity between authorized devices and services. All other connections are denied by default.
+A Tailscale Grants-based access policy defines permitted connectivity between authorized devices and services, following a default-deny approach.
 
 The policy allows:
 
