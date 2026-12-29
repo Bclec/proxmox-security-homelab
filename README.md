@@ -151,11 +151,11 @@ proxmox-security-homelab/
 ├── projects/
 │   └── juice-shop-sqli-lab/
 │       ├── screenshots/
-│           ├── SQLi3000Burp200OK.png
-│           ├── SQLi3000BurpAdmin.png
-│           ├── SQLi3000Wireshark.png
-│           ├── SQLi3001Burp.png
-│           └── SQLi3001Wireshark.png
+│       │   ├── SQLi3000Burp200OK.png
+│       │   ├── SQLi3000BurpAdmin.png
+│       │   ├── SQLi3000Wireshark.png
+│       │   ├── SQLi3001Burp.png
+│       │   └── SQLi3001Wireshark.png
 │       └── README.md
 ├── scripts/
 │   └── lab-firewall.sh
