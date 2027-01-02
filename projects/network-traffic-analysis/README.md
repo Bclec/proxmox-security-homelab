@@ -83,9 +83,9 @@ The script prompts the user to enter the path to the PCAPNG file.
 | Severity | Detection criteria |
 |---|---|
 | HIGH | At least 500 unique ports within 2 seconds |
-| MEDIUM | At least 100 unique ports |
-| LOW | At least 20 unique ports |
-| INFO | Below the alert threshold |
+| MEDIUM | At least 100 unique ports within 10 seconds |
+| LOW | At least 20 unique ports within 10 seconds |
+| INFO | Fewer than 20 unique ports within 10 seconds |
 
 These thresholds are experimental values defined for this lab, not universal SOC severity standards.
 
