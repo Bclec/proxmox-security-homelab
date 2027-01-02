@@ -161,24 +161,24 @@ proxmox-security-homelab/
 │   ├── Tailscale-ACL-and-Remote-Access.md
 │   └── Testing-and-Validation.md
 ├── projects/
-│   └── juice-shop-sqli-lab/
-│       ├── screenshots/
-│       │   ├── SQLi3000Burp200OK.png
-│       │   ├── SQLi3000BurpAdmin.png
-│       │   ├── SQLi3000Wireshark.png
-│       │   ├── SQLi3001Burp.png
-│       │   └── SQLi3001Wireshark.png
-│       └── README.md
+│   ├── juice-shop-sqli-lab/
+│   │    ├── screenshots/
+│   │    │   ├── SQLi3000Burp200OK.png
+│   │    │   ├── SQLi3000BurpAdmin.png
+│   │    │   ├── SQLi3000Wireshark.png
+│   │    │   ├── SQLi3001Burp.png
+│   │    │   └── SQLi3001Wireshark.png
+│   │    └── README.md
 │   └── network-traffic-analysis/
-│       ├── screenshots/
-│       │   ├── 01-Nmap-Port-Scan.png
-│       │   ├── 02-Wireshark-SYN-Scan.png
-│       │   ├── 03-Python-Real-PCAP-Scan-Detection.png
-│       │   ├── 04-Python-Real-PCAP-Scan-HIGH.png
-│       │   ├── 05-Wireshark-Normal-SSH-Traffic.png
-│       │   └── 06-Python-Normal-Traffic-No-Alert.png
-│       ├── README.md
-│       └── port_scan_detector.py
+│        ├── screenshots/
+│        │   ├── 01-Nmap-Port-Scan.png
+│        │   ├── 02-Wireshark-SYN-Scan.png
+│        │   ├── 03-Python-Real-PCAP-Scan-Detection.png
+│        │   ├── 04-Python-Real-PCAP-Scan-HIGH.png
+│        │   ├── 05-Wireshark-Normal-SSH-Traffic.png
+│        │   └── 06-Python-Normal-Traffic-No-Alert.png
+│        ├── README.md
+│        └── port_scan_detector.py
 ├── scripts/
 │   └── lab-firewall.sh
 ├── LICENSE
@@ -199,5 +199,8 @@ proxmox-security-homelab/
 - `docs/NetworkArchitecture.svg`: Network architecture diagram.
 - `docs/Tailscale-ACL-and-Remote-Access.md`: Documentation of Tailscale access policies, device permissions, remote access configuration, and connectivity validation. 
 - `docs/Testing-and-Validation.md`: Firewall testing procedures, validation results and security limitations.
+- `projects/juice-shop-sqli-lab/README.md`: Documentation of the SQL injection lab, including exploitation, Wireshark traffic analysis, SQL parameterization remediation, and validation.
+- `projects/network-traffic-analysis/README.md`: Documentation of TCP port scan detection using Nmap, Wireshark, TShark and Python, including real PCAPNG analysis and false positive validation.
+- `projects/network-traffic-analysis/port_scan_detector.py`: Python script for detecting TCP SYN port scanning activity from PCAPNG captures.
 - `scripts/lab-firewall.sh`: Script that creates and verifies the custom firewall chains and rules.
 - `LICENSE`: License governing the use and distribution of this project.
