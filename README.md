@@ -169,6 +169,16 @@ proxmox-security-homelab/
 │       │   ├── SQLi3001Burp.png
 │       │   └── SQLi3001Wireshark.png
 │       └── README.md
+│   └── network-traffic-analysis/
+│       ├── screenshots/
+│       │   ├── 01-Nmap-Port-Scan.png
+│       │   ├── 02-Wireshark-SYN-Scan.png
+│       │   ├── 03-Python-Real-PCAP-Scan-Detection.png
+│       │   ├── 04-Python-Real-PCAP-Scan-HIGH.png
+│       │   ├── 05-Wireshark-Normal-SSH-Traffic.png
+│       │   └── 06-Python-Normal-Traffic-No-Alert.png
+│       ├── README.md
+│       └── port_scan_detector.py
 ├── scripts/
 │   └── lab-firewall.sh
 ├── LICENSE
