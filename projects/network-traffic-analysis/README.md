@@ -53,6 +53,7 @@ The analysis focused on:
 - TCP destination port distribution.
 
 The packet capture confirmed the scanning activity observed by Nmap.
+![Wireshark capture of initial TCP SYN packets](screenshots/02-Wireshark-SYN-Scan.png)
 
 ## 5. Python Detection Script
 
@@ -79,6 +80,7 @@ The script:
 - Generates a timestamp and analysis identifier.
 
 The script prompts the user to enter the path to the PCAPNG file.
+![Python analysis of the real PCAPNG scan](screenshots/03-Python-Real-PCAP-Scan-Detection.png)
 
 ### Detection thresholds
 
@@ -104,6 +106,7 @@ The real PCAPNG capture of the Nmap scan produced the following results:
 | Observed capture duration | 0.015 seconds |
 | Maximum unique ports within 10 seconds | 1,000 |
 | Detection severity | HIGH |
+![Python TCP port scan detection - HIGH severity alert](screenshots/04-Python-Real-PCAP-Scan-HIGH.png)
 
 The script successfully identified the scanning pattern and generated a HIGH severity alert.
 
@@ -118,6 +121,9 @@ The detection script produced:
 | Initial SYN packets | 1 |
 | Unique destination ports | 1 |
 | Detection result | No alert |
+![Wireshark capture of normal SSH traffic](screenshots/05-Wireshark-Normal-SSH-Traffic.png)
+
+![Python detection result - No alert for normal SSH traffic](screenshots/06-Python-Normal-Traffic-No-Alert.png)
 
 This test demonstrated that the captured normal SSH connection did not trigger the configured port scan detection rule.
 
