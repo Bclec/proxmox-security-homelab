@@ -56,7 +56,10 @@ The packet capture confirmed the scanning activity observed by Nmap.
 ## 5. Python Detection Script
 
 A Python detection script was developed using TShark to extract TCP SYN packets from PCAPNG files.
-Requirements: Python 3 and TShark installed and accessible from the system PATH.
+
+**Requirements:**
+- Python 3
+- TShark installed and accessible from the system PATH.
 
 ```bash
 python3 port_scan_detector.py
