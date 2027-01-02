@@ -38,6 +38,7 @@ Results:
 - 999 TCP ports reported closed.
 
 The scan generated multiple initial TCP SYN packets targeting different destination ports.
+![Nmap TCP SYN scan result](screenshots/01-Nmap-Port-Scan.png)
 
 ## 4. Wireshark Traffic Analysis
 
