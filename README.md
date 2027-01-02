@@ -137,6 +137,18 @@ Hands-on SQL Injection exploitation, network traffic analysis and remediation in
 
 [View the SQL Injection Lab](projects/juice-shop-sqli-lab/README.md)
 
+### Network Traffic Analysis & TCP Port Scan Detection
+
+Hands-on network traffic analysis and TCP SYN scan detection using Nmap, Wireshark, TShark and Python in an isolated Proxmox homelab.
+
+- Nmap TCP SYN scanning and reconnaissance analysis.
+- Wireshark packet capture and TCP traffic inspection.
+- Python-based detection using real PCAPNG files.
+- Detection severity classification.
+- False positive validation using normal SSH traffic.
+
+[View the Network Traffic Analysis Project](projects/network-traffic-analysis/README.md)
+
 ## Repository Structure
 
 ```text
