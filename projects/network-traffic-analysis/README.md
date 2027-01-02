@@ -61,6 +61,7 @@ A Python detection script was developed using TShark to extract TCP SYN packets 
 - Python 3
 - TShark installed and accessible from the system PATH.
 
+**Execution:**
 ```bash
 python3 port_scan_detector.py
 ```
@@ -74,7 +75,7 @@ The script:
 - Applies a sliding time window.
 - Generates an alert when the configured threshold is reached.
 - Assigns an educational severity classification.
-- Generates a timestamp and unique incident identifier.
+- Generates a timestamp and analysis identifier.
 
 The script prompts the user to enter the path to the PCAPNG file.
 
@@ -128,6 +129,7 @@ Current limitations and possible improvements include:
 - Configurable detection thresholds.
 - Detection of slower port scans.
 - Detection of distributed scanning activity.
+- Detection is based on captured initial TCP SYN packets and does not determine whether the activity is malicious.
 - Structured JSON incident reporting.
 - Integration with a SIEM platform.
 - Improved alert correlation and false positive handling.
